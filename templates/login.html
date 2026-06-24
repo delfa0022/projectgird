@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>ProjectGrid - Giriş</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #111827, #1a56db);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .box {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    width: 360px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .logo { font-size: 22px; font-weight: 800; color: #1a56db; }
+  .sub { font-size: 13px; color: #6b7280; margin-bottom: 28px; }
+
+  .tabs {
+    display: flex;
+    border: 1px solid #dde3ec;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 9px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+    color: #6b7280;
+    border: none;
+  }
+
+  .tab.active { background: #1a56db; color: white; }
+
+  input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #dde3ec;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    outline: none;
+  }
+
+  input:focus { border-color: #1a56db; }
+
+  button.submit {
+    width: 100%;
+    padding: 12px;
+    background: #1a56db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button.submit:hover { background: #1341b0; }
+
+  .error {
+    color: #e02424;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">ProjectGrid</div>
+  <div class="sub">Modül Tabanlı Proje Takip Sistemi</div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabLogin" onclick="switchTab('login')">Giriş Yap</button>
+    <button class="tab" id="tabRegister" onclick="switchTab('register')">Kayıt Ol</button>
+  </div>
+
+  <form method="POST" action="/login" id="loginForm">
+    <input type="hidden" name="action" value="login">
+    <input type="text" name="username" placeholder="Kullanıcı adı">
+    <input type="password" name="password" placeholder="Şifre">
+    <button class="submit" type="submit">Giriş Yap</button>
+  </form>
+
+  <form method="POST" action="/login" id="registerForm" style="display:none">
+    <input type="hidden" name="action" value="register">
+    <input type="text" name="username" placeholder="Kullanıcı adı">
+    <input type="password" name="password" placeholder="Şifre">
+    <input type="password" name="password2" placeholder="Şifre tekrar">
+    <button class="submit" type="submit">Hesap Oluştur</button>
+  </form>
+
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+</div>
+
+<script>
+function switchTab(tab) {
+  document.getElementById('loginForm').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+}
+</script>
+</body>
+</html>

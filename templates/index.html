@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>ProjectGrid</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1341b0;
+    --accent: #0e9f6e;
+    --danger: #e02424;
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --border: #dde3ec;
+    --text: #111827;
+    --muted: #6b7280;
+    --sidebar: #111827;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--sidebar);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 52px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .nav-logo { font-size: 18px; font-weight: 800; }
+  .nav-sub { font-size: 11px; color: #9ca3af; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .nav-user { font-size: 13px; color: #9ca3af; }
+
+  .nav-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #374151;
+    background: transparent;
+    color: #9ca3af;
+  }
+
+  .nav-btn:hover { color: white; border-color: #6b7280; }
+
+  /* LAYOUT */
+  .wrap {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--sidebar);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid #1f2937;
+  }
+
+  .sidebar-head {
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    border-bottom: 1px solid #1f2937;
+  }
+
+  .project-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  .project-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: background .15s;
+  }
+
+  .project-item:hover { background: #1f2937; }
+  .project-item.active { background: #1e3a8a; }
+  .project-item-name { font-size: 13px; font-weight: 600; color: white; }
+  .project-item-meta { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
+  .new-area {
+    padding: 12px;
+    border-top: 1px solid #1f2937;
+  }
+
+  .new-area input, .new-area select {
+    width: 100%;
+    padding: 8px 10px;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+    margin-bottom: 6px;
+    outline: none;
+  }
+
+  .new-area input::placeholder { color: #6b7280; }
+  .new-area select option { background: #1f2937; }
+
+  .btn-new {
+    width: 100%;
+    padding: 9px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-new:hover { background: var(--primary-dark); }
+
+  /* CONTENT */
+  .content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .content-head {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .proj-title { font-size: 20px; font-weight: 800; }
+
+  .badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .badge-Hibrit { background: #dbeafe; color: #1e40af; }
+  .badge-Dijital { background: #d1fae5; color: #065f46; }
+  .badge-Fiziksel { background: #fef3c7; color: #92400e; }
+
+  .head-right { margin-left: auto; display: flex; gap: 8px; }
+
+  .btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-save { background: var(--primary); color: white; }
+  .btn-save:hover { background: var(--primary-dark); }
+  .btn-print { background: #f3f4f6; color: var(--text); border: 1px solid var(--border); }
+  .btn-json { background: var(--accent); color: white; }
+  .btn-del { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+
+  /* STATS */
+  .stats {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    padding: 10px 20px;
+    flex-shrink: 0;
+  }
+
+  .stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+
+  .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+  .stat-value { font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+  /* TABLE */
+  .table-area {
+    flex: 1;
+    overflow: auto;
+    padding: 16px 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 6px;
+  }
+
+  .cell {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    padding: 6px 7px;
+    cursor: pointer;
+    min-height: 68px;
+    transition: border-color .15s;
+  }
+
+  .cell:hover { border-color: var(--primary); }
+  .cell.s0 { border-left: 3px solid #9ca3af; }
+  .cell.s1 { border-left: 3px solid #60a5fa; }
+  .cell.s2 { border-left: 3px solid #a78bfa; }
+  .cell.s3 { border-left: 3px solid #fbbf24; }
+  .cell.s4 { border-left: 3px solid #f87171; }
+  .cell.s5 { border-left: 3px solid #34d399; }
+
+  .cell-id { font-size: 11px; font-weight: 700; }
+  .cell-mod { font-size: 10px; color: var(--primary); font-weight: 600; margin-top: 1px; }
+  .cell-info { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* LEGEND */
+  .legend {
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 14px;
+    padding: 8px 20px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* EMPTY */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--muted);
+    gap: 8px;
+  }
+
+  .empty-icon { font-size: 48px; opacity: .3; }
+
+  /* MODAL */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    width: 320px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  }
+
+  .modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .modal label { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin: 10px 0 4px; }
+
+  .modal input, .modal select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .modal input:focus, .modal select:focus { border-color: var(--primary); }
+
+  .modal-btns { display: flex; gap: 8px; margin-top: 20px; justify-content: flex-end; }
+  .btn-cancel { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border); background: white; font-size: 13px; cursor: pointer; }
+  .btn-confirm { padding: 8px 16px; border-radius: 6px; border: none; background: var(--primary); color: white; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+  @media print {
+    nav, .sidebar, .head-right, .legend, .btn { display: none !important; }
+    body, html { overflow: visible; height: auto; }
+    .wrap { grid-template-columns: 1fr; }
+    .content { overflow: visible; }
+    .table-area { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo">ProjectGrid</div>
+    <div class="nav-sub">Modül Tabanlı Proje Takip</div>
+  </div>
+  <div class="nav-right">
+    <span class="nav-user">👤 {{ username }}</span>
+    <a href="/logout"><button class="nav-btn">Çıkış</button></a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="sidebar-head">Projelerim</div>
+    <div class="project-list" id="projectList"></div>
+    <div class="new-area">
+      <input id="pname" placeholder="Proje adı">
+      <input id="pcode" placeholder="Kısa kod (ARP)">
+      <select id="ptype">
+        <option>Hibrit</option>
+        <option>Dijital</option>
+        <option>Fiziksel</option>
+      </select>
+      <button class="btn-new" onclick="newProject()">+ Yeni Proje</button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <div class="content-head" id="contentHead" style="display:none">
+      <div class="proj-title" id="projTitle"></div>
+      <span id="projBadge" class="badge"></span>
+      <div class="head-right">
+        <button class="btn btn-save" onclick="saveCurrent()">Kaydet</button>
+        <button class="btn btn-print" onclick="window.print()">PDF / Yazdır</button>
+        <button class="btn btn-json" onclick="downloadJSON()">JSON İndir</button>
+        <button class="btn btn-del" onclick="deleteProject()">Sil</button>
+      </div>
+    </div>
+
+    <div class="stats" id="statsRow" style="display:none">
+      <div class="stat">
+        <div class="stat-label">Toplam Modül</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tamamlanan</div>
+        <div class="stat-value" id="statDone" style="color:#34d399">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Devam Eden</div>
+        <div class="stat-value" id="statInProgress" style="color:#fbbf24">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Başlamadı</div>
+        <div class="stat-value" id="statNotStarted" style="color:#9ca3af">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tarih</div>
+        <div class="stat-value" id="statDate" style="font-size:12px;padding-top:4px"></div>
+      </div>
+    </div>
+
+    <div class="table-area" id="tableArea">
+      <div class="empty">
+        <div class="empty-icon">📋</div>
+        <div style="font-size:15px;font-weight:600">Proje seçilmedi</div>
+        <div style="font-size:13px">Sol panelden proje seç veya yeni oluştur</div>
+      </div>
+    </div>
+
+    <div class="legend" id="legend" style="display:none">
+      <div class="leg"><div class="leg-dot" style="background:#9ca3af"></div>Başlamadı</div>
+      <div class="leg"><div class="leg-dot" style="background:#60a5fa"></div>Fikir</div>
+      <div class="leg"><div class="leg-dot" style="background:#a78bfa"></div>Araştırma</div>
+      <div class="leg"><div class="leg-dot" style="background:#fbbf24"></div>Yapılandırma</div>
+      <div class="leg"><div class="leg-dot" style="background:#f87171"></div>Test</div>
+      <div class="leg"><div class="leg-dot" style="background:#34d399"></div>Bitti</div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="modal">
+  <div class="modal">
+    <h3>Modül Düzenle</h3>
+    <label>Modül Kodu</label>
+    <input type="text" id="mModule" placeholder="ör: S1, T.K.L">
+    <label>Aşama</label>
+    <select id="mStage">
+      <option value="0">0 - Başlamadı</option>
+      <option value="1">1 - Fikir</option>
+      <option value="2">2 - Araştırma / Planlama</option>
+      <option value="3">3 - Yapılandırma / Devam</option>
+      <option value="4">4 - Test / Final</option>
+      <option value="5">5 - Bitti</option>
+    </select>
+    <label>Donanım Sayısı</label>
+    <input type="number" id="mHW" placeholder="0" min="0">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">İptal</button>
+      <button class="btn-confirm" onclick="confirmModal()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'PG_{{ username }}';
+let projects = [];
+let current = -1;
+let editId = null;
+
+function load() {
+  const s = localStorage.getItem(STORAGE_KEY);
+  projects = s ? JSON.parse(s) : [];
+  renderList();
+  if (projects.length > 0) openProject(0);
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+}
+
+function emptyCells() {
+  return Array.from({length: 154}, (_, i) => ({id: i+1, module:'', stage:'0', hardware:''}));
+}
+
+function newProject() {
+  const name = document.getElementById('pname').value.trim() || 'Yeni Proje';
+  const code = document.getElementById('pcode').value.trim().toUpperCase() || 'PRJ';
+  const type = document.getElementById('ptype').value;
+  projects.push({name, code, type, created: new Date().toLocaleDateString('tr-TR'), cells: emptyCells()});
+  current = projects.length - 1;
+  save();
+  renderList();
+  renderProject();
+  document.getElementById('pname').value = '';
+  document.getElementById('pcode').value = '';
+}
+
+function renderList() {
+  const list = document.getElementById('projectList');
+  list.innerHTML = '';
+  projects.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'project-item' + (i === current ? ' active' : '');
+    d.innerHTML = `<div class="project-item-name">${p.code} — ${p.name}</div><div class="project-item-meta">${p.type}</div>`;
+    d.onclick = () => openProject(i);
+    list.appendChild(d);
+  });
+}
+
+function openProject(i) {
+  current = i;
+  renderList();
+  renderProject();
+}
+
+function renderProject() {
+  if (current < 0) return;
+  const p = projects[current];
+
+  document.getElementById('contentHead').style.display = 'flex';
+  document.getElementById('statsRow').style.display = 'flex';
+  document.getElementById('legend').style.display = 'flex';
+  document.getElementById('projTitle').textContent = p.name;
+
+  const badge = document.getElementById('projBadge');
+  badge.textContent = p.type;
+  badge.className = 'badge badge-' + p.type;
+
+  const filled = p.cells.filter(c => c.module).length;
+  const done = p.cells.filter(c => c.stage === '5').length;
+  const inProg = p.cells.filter(c => c.stage > '0' && c.stage < '5').length;
+  const notStart = p.cells.filter(c => c.stage === '0').length;
+
+  document.getElementById('statTotal').textContent = filled;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statInProgress').textContent = inProg;
+  document.getElementById('statNotStarted').textContent = notStart;
+  document.getElementById('statDate').textContent = p.created;
+
+  const area = document.getElementById('tableArea');
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+
+  p.cells.forEach(c => {
+    const cell = document.createElement('div');
+    cell.className = 'cell s' + c.stage;
+    cell.innerHTML = `
+      <div class="cell-id">${c.id}</div>
+      <div class="cell-mod">${c.module || '—'}</div>
+      <div class="cell-info">Aşama: ${c.stage}</div>
+      <div class="cell-info">HW: ${c.hardware || '-'}</div>
+    `;
+    cell.onclick = () => openModal(c.id);
+    grid.appendChild(cell);
+  });
+
+  area.innerHTML = '';
+  area.appendChild(grid);
+}
+
+function openModal(id) {
+  const p = projects[current];
+  const c = p.cells.find(x => x.id === id);
+  editId = id;
+  document.getElementById('mModule').value = c.module;
+  document.getElementById('mStage').value = c.stage;
+  document.getElementById('mHW').value = c.hardware;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  editId = null;
+}
+
+function confirmModal() {
+  const p = projects[current];
+  const c = p.cells.find(x => x.id === editId);
+  c.module = document.getElementById('mModule').value.trim();
+  c.stage = document.getElementById('mStage').value;
+  c.hardware = document.getElementById('mHW').value.trim();
+  closeModal();
+  save();
+  renderProject();
+}
+
+function saveCurrent() {
+  save();
+  const btn = document.querySelector('.btn-save');
+  btn.textContent = 'Kaydedildi ✓';
+  setTimeout(() => btn.textContent = 'Kaydet', 1500);
+}
+
+function downloadJSON() {
+  if (current < 0) return;
+  const p = projects[current];
+  const blob = new Blob([JSON.stringify(p, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = p.code + '_projectgrid.json';
+  a.click();
+}
+
+function deleteProject() {
+  if (current < 0) return;
+  if (!confirm('Bu projeyi silmek istediğine emin misin?')) return;
+  projects.splice(current, 1);
+  current = projects.length ? 0 : -1;
+  save();
+  renderList();
+  if (current >= 0) renderProject();
+  else {
+    document.getElementById('contentHead').style.display = 'none';
+    document.getElementById('statsRow').style.display = 'none';
+    document.getElementById('legend').style.display = 'none';
+    document.getElementById('tableArea').innerHTML = `<div class="empty"><div class="empty-icon">📋</div><div style="font-size:15px;font-weight:600">Proje seçilmedi</div></div>`;
+  }
+}
+
+load();
+</script>
+</body>
+</html>
