@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>ProjectGrid - Ayarlar</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1341b0;
+    --danger: #e02424;
+    --bg: #f0f4f8;
+    --border: #dde3ec;
+    --text: #111827;
+    --muted: #6b7280;
+    --sidebar: #111827;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+  }
+
+  nav {
+    background: var(--sidebar);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 52px;
+    gap: 16px;
+  }
+
+  .nav-logo { font-size: 18px; font-weight: 800; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .nav-user { font-size: 13px; color: #9ca3af; }
+  .nav-link { font-size: 13px; color: #9ca3af; text-decoration: none; }
+  .nav-link:hover { color: white; }
+
+  .container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 24px; }
+
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+    margin-top: 12px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  input:focus { border-color: var(--primary); }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    margin-top: 16px;
+  }
+
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+  .btn-danger:hover { background: #fca5a5; }
+
+  .alert {
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .alert-error { background: #fee2e2; color: var(--danger); }
+  .alert-success { background: #d1fae5; color: #065f46; }
+
+  .danger-zone h2 { color: var(--danger); }
+  .danger-zone { border-color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ProjectGrid</div>
+  <div class="nav-right">
+    <span class="nav-user">👤 {{ username }}</span>
+    <a href="/" class="nav-link">Ana Sayfa</a>
+    <a href="/logout" class="nav-link">Çıkış</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h1>Ayarlar</h1>
+
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  {% if success %}
+  <div class="alert alert-success">{{ success }}</div>
+  {% endif %}
+
+  <!-- Şifre Değiştir -->
+  <div class="card">
+    <h2>Şifre Değiştir</h2>
+    <form method="POST">
+      <input type="hidden" name="action" value="change_password">
+      <label>Mevcut Şifre</label>
+      <input type="password" name="old_password" placeholder="Mevcut şifren">
+      <label>Yeni Şifre</label>
+      <input type="password" name="new_password" placeholder="Yeni şifre">
+      <label>Yeni Şifre Tekrar</label>
+      <input type="password" name="new_password2" placeholder="Yeni şifre tekrar">
+      <button class="btn btn-primary" type="submit">Şifreyi Değiştir</button>
+    </form>
+  </div>
+
+  <!-- Kullanıcı Adı Değiştir -->
+  <div class="card">
+    <h2>Kullanıcı Adı Değiştir</h2>
+    <form method="POST">
+      <input type="hidden" name="action" value="change_username">
+      <label>Yeni Kullanıcı Adı</label>
+      <input type="text" name="new_username" placeholder="Yeni kullanıcı adı">
+      <button class="btn btn-primary" type="submit">Kullanıcı Adını Değiştir</button>
+    </form>
+  </div>
+
+  <!-- Hesap Sil -->
+  <div class="card danger-zone">
+    <h2>Hesabı Sil</h2>
+    <p style="font-size:13px;color:#6b7280;margin-bottom:8px">Bu işlem geri alınamaz. Onaylamak için kullanıcı adını yaz.</p>
+    <form method="POST">
+      <input type="hidden" name="action" value="delete_account">
+      <label>Kullanıcı Adı ({{ username }})</label>
+      <input type="text" name="confirm" placeholder="{{ username }}">
+      <button class="btn btn-danger" type="submit">Hesabı Kalıcı Olarak Sil</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

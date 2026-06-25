@@ -28,7 +28,6 @@
     overflow: hidden;
   }
 
-  /* NAV */
   nav {
     background: var(--sidebar);
     color: white;
@@ -58,7 +57,6 @@
 
   .nav-btn:hover { color: white; border-color: #6b7280; }
 
-  /* LAYOUT */
   .wrap {
     display: grid;
     grid-template-columns: 240px 1fr;
@@ -66,7 +64,6 @@
     overflow: hidden;
   }
 
-  /* SIDEBAR */
   .sidebar {
     background: var(--sidebar);
     display: flex;
@@ -138,7 +135,6 @@
 
   .btn-new:hover { background: var(--primary-dark); }
 
-  /* CONTENT */
   .content {
     display: flex;
     flex-direction: column;
@@ -185,7 +181,6 @@
   .btn-json { background: var(--accent); color: white; }
   .btn-del { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
 
-  /* STATS */
   .stats {
     background: white;
     border-bottom: 1px solid var(--border);
@@ -205,7 +200,6 @@
   .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
   .stat-value { font-size: 18px; font-weight: 800; margin-top: 2px; }
 
-  /* TABLE */
   .table-area {
     flex: 1;
     overflow: auto;
@@ -240,7 +234,6 @@
   .cell-mod { font-size: 10px; color: var(--primary); font-weight: 600; margin-top: 1px; }
   .cell-info { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-  /* LEGEND */
   .legend {
     background: white;
     border-top: 1px solid var(--border);
@@ -254,7 +247,6 @@
   .leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
   .leg-dot { width: 10px; height: 10px; border-radius: 2px; }
 
-  /* EMPTY */
   .empty {
     display: flex;
     flex-direction: column;
@@ -267,7 +259,6 @@
 
   .empty-icon { font-size: 48px; opacity: .3; }
 
-  /* MODAL */
   .overlay {
     position: fixed; inset: 0;
     background: rgba(0,0,0,.4);
@@ -323,6 +314,7 @@
   </div>
   <div class="nav-right">
     <span class="nav-user">👤 {{ username }}</span>
+    <a href="/settings"><button class="nav-btn">Ayarlar</button></a>
     <a href="/logout"><button class="nav-btn">Çıkış</button></a>
   </div>
 </nav>
